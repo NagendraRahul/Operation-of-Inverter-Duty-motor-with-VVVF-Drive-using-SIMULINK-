@@ -1,0 +1,352 @@
+Industrial Automation & Motion Control of an Inverter-Duty Motor Using VVVF Drive
+Simulation, Analysis and Practical Testing of a VVVF-Controlled Inverter-Duty Induction Motor
+MATLAB Simulink | SVPWM | IGBT Inverter | Siemens SINAMICS S120 | Industrial Automation
+
+ Project Overview
+This project focuses on the simulation, analysis, and practical testing of an inverter-duty three-phase induction motor operated using a Variable Voltage Variable Frequency (VVVF) drive.
+The work was carried out during an internship at the Satish Dhawan Space Centre (SDSC-SHAR), Indian Space Research Organization (ISRO), Sriharikota.
+ISRO is the state run elite space program.
+The project combines MATLAB Simulink-based motor-drive simulation with a practical Siemens SINAMICS drive test-bench setup to investigate:
+•	Variable-speed motor control
+•	VVVF drive operation
+•	Closed-loop control
+•	PWM and SVPWM inverter switching
+•	IGBT-based power conversion
+•	Harmonic distortion
+•	Motor speed and torque response
+•	Braking behavior
+•	Electrical protection
+•	Industrial drive commissioning
+The project has particular relevance to industrial automation and motion-control systems, especially Electric Overhead Travelling (EOT) crane applications used for controlled lifting, travelling and positioning of heavy components.
+
+ Objectives
+The major objectives of the project were:
+•	To study the operation of inverter-duty three-phase induction motors.
+•	To understand Variable Voltage Variable Frequency (VVVF) drive operation.
+•	To develop a motor-drive model using MATLAB Simulink.
+•	To analyze motor performance under variable voltage and frequency.
+•	To study open-loop and closed-loop motor control.
+•	To analyze PWM and Space Vector PWM (SVPWM) inverter switching.
+•	To study IGBT operation and protection techniques.
+•	To understand practical industrial drive commissioning.
+•	To configure and analyze a Siemens SINAMICS drive system.
+•	To investigate main-speed and micro-speed operation.
+•	To study the application of controlled motor drives in EOT crane systems.
+
+ Industrial Automation Context
+This project is primarily an Electrical Engineering / Industrial Automation / Motion Control project.
+It demonstrates the use of power-electronic motor drives for applications requiring:
+•	Variable speed
+•	Controlled torque
+•	Smooth acceleration
+•	Smooth deceleration
+•	Direction reversal
+•	Braking
+•	Precise positioning
+•	Protection and fault handling
+This project discusses EOT cranes used for handling and positioning launch-vehicle components at ISRO where every millimeter matters. The cranes require reliable and controlled motion, making VVVF-driven induction motors highly relevant to the application.
+The project’s core work in motion control, feedback systems, industrial drives, power electronics, and automated machinery provides a strong foundation for Robotics and Automation.
+System Architecture
+                 THREE-PHASE AC SUPPLY
+                          │
+                          ▼
+                 ┌──────────────────┐
+                 │     RECTIFIER    │
+                 │  Universal Bridge│
+                 └────────┬─────────┘
+                          │
+                          ▼
+                 ┌──────────────────┐
+                 │     DC LINK      │
+                 │ Filtering /      │
+                 │ Energy Storage   │
+                 └────────┬─────────┘
+                          │
+                          ▼
+                 ┌──────────────────┐
+                 │   PWM / SVPWM    │
+                 │  IGBT INVERTER   │
+                 └────────┬─────────┘
+                          │
+                          ▼
+              ┌──────────────────────────┐
+              │    INVERTER-DUTY         │
+              │  THREE-PHASE INDUCTION  │
+              │         MOTOR            │
+              └────────────┬─────────────┘
+                           │
+                           ▼
+                    MECHANICAL LOAD
+                       / EOT CRANE
+The MATLAB Simulink model represents the closed-loop operation of the inverter-duty motor with the VVVF drive and includes a programmable three-phase source, rectifier, DC link, inverter, carrier/amplitude blocks, PI control and induction motor.
+
+VVVF Motor Control
+The VVVF drive controls motor operation by simultaneously varying:
+Voltage + Frequency
+The control principle maintains the appropriate V/f relationship so that motor flux and torque can be controlled across the operating range.
+The project studies both:
+Open-Loop VVVF Control
+The drive determines the voltage and frequency from the reference command using a predefined control relationship without direct shaft-speed feedback.
+Closed-Loop VVVF Control
+Actual motor feedback is used by the controller to improve speed regulation and dynamic response.
+Closed-loop control is especially important in applications requiring precise and coordinated motion.
+
+ Operating Modes
+The developed system supports four operating modes:
+Mode	Direction	Speed
+Main Forward	Clockwise	Rated speed
+Main Reverse	Counter-clockwise	Rated speed
+Micro Forward	Clockwise	~10% rated speed
+Micro Reverse	Counter-clockwise	~10% rated speed
+The same operating modes are considered in the MATLAB Simulink model and practical test-bench setup.
+
+Power Electronics
+Rectifier
+A three-phase uncontrolled universal bridge rectifier is used to convert the incoming AC supply into DC.
+DC Link
+The DC link provides filtering and energy storage.
+The report specifies:
+•	Electrolytic capacitance: 2200–10000 μF
+•	Voltage ripple specification: <3%
+Inverter
+The inverter uses six IGBT switches arranged in a three-phase bridge configuration.
+The inverter converts the DC-link voltage into variable-frequency AC suitable for controlling the induction motor.
+
+Space Vector PWM (SVPWM)
+The project investigates Space Vector Pulse Width Modulation (SVPWM) for inverter switching.
+The three-phase inverter has:
+•	8 total switching states
+•	6 active voltage vectors
+•	2 zero vectors
+•	6 sectors
+•	60° per sector
+The six active vectors form a hexagonal pattern in the α-β plane. Adjacent active vectors and zero vectors are applied for calculated dwell times to synthesize the required reference voltage vector.
+SVPWM Parameters
+Parameter	Value
+DC-bus utilization	~92%
+Improvement over SPWM stated in report	~15%
+Switching-frequency range	4–16 kHz
+These values are discussed in the report’s SVPWM analysis.
+
+Control Architecture
+The practical test bench consists of two primary sections.
+Control Unit
+The control unit handles:
+•	Start/Stop commands
+•	Direction control
+•	Speed reference
+•	Fault handling
+•	Pendant interface
+•	Interlocking
+•	Control sequencing
+Power Unit
+The power unit includes:
+•	VVVF drive
+•	Induction motor
+•	MCB
+•	MPCB
+•	Contactors
+•	Relays
+•	Transformer
+•	Indication lamps
+•	Emergency switch
+The report describes the separation of the control and power units for testing and safe operation.
+
+IGBT Protection
+The project studies the following IGBT protection techniques:
+•	Short-circuit protection
+•	Over-voltage protection
+•	Thermal protection
+•	Gate protection
+•	dv/dt protection
+•	di/dt protection
+The project also examines the electrical stresses associated with PWM operation and the need for suitable inverter-duty motor insulation and bearing protection.
+
+MATLAB Simulink Simulation
+MATLAB Simulink was used to develop a virtual representation of the VVVF motor-drive system.
+Simulation Analysis
+The model was used to study:
+•	Inverter voltage
+•	Motor voltage
+•	Inverter current
+•	Motor current
+•	Rotor speed
+•	Electromagnetic torque
+•	Transient response
+•	Steady-state response
+•	Main operation
+•	Micro operation
+•	Forward/reverse operation
+•	Voltage THD
+•	Current THD
+The report includes transient and steady-state inverter waveforms, micro-operation response, rotor-speed response and electromagnetic torque.
+
+Practical Test Bench
+A dedicated test bench was used to study practical operation of the inverter-duty motor with the VVVF drive.
+The test bench supports:
+•	Drive testing
+•	Motor testing
+•	Control verification
+•	Fault diagnosis
+•	Parameter observation
+•	Braking evaluation
+•	Maintenance/training activities
+The practical setup reproduces the four operating modes used in the simulation.
+
+Siemens SINAMICS S120
+The practical drive system includes Siemens SINAMICS hardware and SINAMICS STARTER software.
+Commissioning Workflow
+Drive Configuration
+        ↓
+Control Structure Selection
+        ↓
+Motor Data Entry
+        ↓
+Parameterization
+        ↓
+Motor Identification Run
+        ↓
+Commissioning
+        ↓
+Performance Verification
+The report covers drive configuration, control-structure selection, motor-data entry, identification runs and commissioning.
+
+Key Performance Metrics
+The project performance is summarized as follows:
+Performance Metric	Result
+Accuracy	96.3%
+THD Range	1.6% – 33.8%
+Average THD	14%
+Speed-Control Accuracy	±0.1%
+Reported Energy Saving	20–50%
+SVPWM DC-Bus Utilization	~92%
+Inverter-Duty Motor Speed Range	1000:1
+The report specifically documents voltage/current THD measurements and main/micro operating conditions.
+The report also states 20–50% energy savings, ±0.1% speed control, and a 1000:1 constant-torque speed range.
+
+Results & Analysis
+The project evaluates the following system parameters:
+Parameter	
+Motor Voltage	
+Motor Current	
+Voltage THD	
+Current THD	
+Rotor Speed	
+Electromagnetic Torque	
+Drive Parameters	
+Main Operation	
+Micro Operation	
+Forward/Reverse Operation	
+Braking Behavior	
+The practical testing section includes voltage/current waveforms, voltage THD, current THD and drive operating parameters for main and micro operation.
+
+Motor and Drive Hardware
+Induction Motor Ratings
+Parameter	Motor 1	Motor 2
+Power	1.1 kW	0.75 kW
+Current	3 A	2 A
+Power Factor	0.6	0.6 lagging
+Speed	760 RPM	900 RPM
+Frequency	50 Hz	50 Hz
+Insulation	Class H	Class F
+Siemens Drive Data
+Parameter	Value
+Input Voltage	400–480 V
+Input Frequency	47–63 Hz
+Input Current	7.7 A
+Output Frequency	0–550 Hz
+Output Current	5.9 A
+Control Supply	24 V DC
+Maximum Control Current	1.5 A
+These values are documented in the component-selection section of the report.
+
+Inverter-Duty Motor Characteristics
+The project examines why inverter-duty motors are suitable for PWM-based VVVF drives.
+Key characteristics include:
+•	Enhanced Class F/H insulation
+•	Resistance to PWM-related voltage stresses
+•	Improved low-speed thermal performance
+•	Bearing protection
+•	Wider speed capability
+•	Compatibility with variable-frequency PWM operation
+The report discusses example voltage-spike withstand levels of 1600–2200 V peak and enhanced low-speed cooling and bearing-protection techniques.
+Additional Motor Characteristics
+Parameter	Value
+Voltage spike withstand	1600–2200 V peak
+Example rise time	3.1 V/μs
+Constant-torque turndown	1000:1
+Speed range discussed	0–150% of base speed
+Bearing service improvement stated	4–10×
+Higher initial cost	20–40%
+Increased mass	10–15%
+These values are discussed in the inverter-duty motor section of the report.
+
+Key Outcomes
+The simulation and practical testing demonstrated:
+•	Smooth acceleration and deceleration
+•	Stable speed regulation
+•	Main-speed operation
+•	Micro-speed operation
+•	Forward/reverse operation
+•	Harmonic analysis
+•	Dynamic-braking behavior
+•	Practical drive commissioning
+•	Correlation between simulation and test-bench behavior
+The report highlights the correlation between MATLAB Simulink results and Siemens SINAMICS S120 test-bench observations.
+
+Relevance to Robotics & Automation
+
+Motion Control
+•	Variable-speed motor control
+•	Direction control
+•	Acceleration/deceleration
+•	Braking
+•	Positioning
+Feedback & Control
+•	Closed-loop control
+•	Speed feedback
+•	PI control
+•	Reference tracking
+Industrial Automation
+•	Drive commissioning
+•	Control logic
+•	Interlocking
+•	Fault handling
+•	Electrical protection
+Power Electronics
+•	IGBT switching
+•	PWM
+•	SVPWM
+•	AC/DC conversion
+•	DC/AC inversion
+Industrial Machinery
+•	EOT cranes
+•	Hoisting systems
+•	Material handling
+•	Automated motion systems
+
+Future Scope
+The report identifies several areas for future development.
+Multilevel Inverters
+Potential future topologies include:
+•	Neutral Point Clamped (NPC/ANPC)
+•	Flying Capacitor converters
+•	Modular Multilevel Converters (MMC)
+These approaches can be investigated for improved harmonic performance and reduced electrical stress.
+Wide-Bandgap Semiconductors
+Future systems can investigate:
+•	Silicon Carbide (SiC)
+•	Gallium Nitride (GaN)
+The report discusses these technologies in relation to higher switching frequency and reduced losses.
+
+ Technologies & Tools
+Technology / Tool	Application
+MATLAB	Modeling and analysis
+Simulink	Motor-drive simulation
+SVPWM	Inverter switching
+VVVF Drive	Motor speed and torque control
+IGBT	Power switching
+SINAMICS STARTER	Drive configuration and commissioning
+SINAMICS S120	Industrial drive system
+AutoCAD	Test-bench circuit representation
+
